@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProCollect - Settings & Data Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Navigation Styles */
+        .navbar {
+            width: 250px;
+            background: linear-gradient(to bottom, #2c3e50, #3498db);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .logo span {
+            color: #3498db;
+        }
+        
+        .nav-links {
+            padding: 20px 0;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #3498db;
+            color: white;
+        }
+        
+        .nav-links i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 25px;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 28px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .container {
+            max-width: 1000px;
+        }
+        
+        h2 {
+            color: #3498db;
+            font-size: 22px;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin: 20px 0 10px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #eaeaea;
+            margin: 25px 0;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .warning-box {
+            background-color: #fef9e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .danger-box {
+            background-color: #fdedec;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .search-box input {
+            flex: 1;
+        }
+        
+        .capacity-meter {
+            margin: 20px 0;
+        }
+        
+        .meter-bar {
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(to right, #2ecc71, #f39c12, #e74c3c);
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        
+        .meter-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        
+        .capacity-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            body {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>Pro<span>Collect</span></h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+            <a href="#"><i class="fas fa-users"></i> Customers</a>
+            <a href="#"><i class="fas fa-file-invoice"></i> Bills</a>
+            <a href="#"><i class="fas fa-money-bill-wave"></i> Collections</a>
+            <a href="#"><i class="fas fa-shopping-cart"></i> Sales</a>
+            <a href="#"><i class="fas fa-chart-bar"></i> Reports</a>
+            <a href="#" class="active"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <h1>Settings & Data Management</h1>
+            <div class="user-info">
+                <span>Welcome, Admin</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <!-- Data Capacity Information -->
+            <div class="section">
+                <h2>Data Capacity & Performance</h2>
+                
+                <div class="capacity-meter">
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="capacityFill" style="width: 15%"></div>
+                    </div>
+                    <div class="meter-labels">
+                        <span>0%</span>
+                        <span>50%</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="capacity-info">
+                        <span>Current Usage: <strong id="currentUsage">15%</strong></span>
+                        <span>Available: <strong id="availableSpace">~4,250 bills</strong></span>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3><i class="fas fa-info-circle"></i> Storage Information</h3>
+                    <p>Your system can manage approximately <strong>5,000 bills</strong> with current browser storage.</p>
+                    <p><strong>Current Status:</strong> <span id="capacityStatus" style="color: #2ecc71;">Healthy - Plenty of space available</span></p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Business Settings</h2>
+                
+                <div class="form-group">
+                    <h3>Business Name</h3>
+                    <input type="text" value="My Business">
+                </div>
+                
+                <button class="btn">Save Business Settings</button>
+                
+                <div class="form-group">
+                    <h3>Currency Symbol</h3>
+                    <select>
+                        <option>Indian Rupee (₹)</option>
+                        <option>US Dollar ($)</option>
+                        <option>Euro (€)</option>
+                        <option>British Pound (£)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Customers</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Bills</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Collections</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Products</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>C Drive Storage & Backup</h2>
+                
+                <div class="info-box">
+                    <h3>C Drive Storage</h3>
+                    <p>Save your business data to C-DriveCollect, Backups for safe keeping. This protects against browser data loss.</p>
+                </div>
+                
+                <h3>Save to C Drive</h3>
+                <p>Create a backup file and save it to your C drive</p>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-success">Save Backup to C Drive</button>
+                </div>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search">
+                    <button class="btn">Search</button>
+                </div>
+                
+                <h3>Load from C Drive</h3>
+                <p>Restore your data from a previously saved backup file</p>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-warning">Load Backup from C Drive</button>
+                </div>
+            </div>
+            
+            <!-- Data Management Recommendations -->
+            <div class="section">
+                <h2>Data Management Recommendations</h2>
+                
+                <div class="info-box">
+                    <h3><i class="fas fa-lightbulb"></i> For Small Businesses (up to 100 bills/month)</h3>
+                    <p>Your current setup is perfect. Backup monthly and you can store 3-4 years of data.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h3><i class="fas fa-exclamation-triangle"></i> For Medium Businesses (200-500 bills/month)</h3>
+                    <p>Consider archiving old data quarterly. Export older bills to CSV and remove from active storage.</p>
+                </div>
+                
+                <div class="danger-box">
+                    <h3><i class="fas fa-radiation-alt"></i> For Large Businesses (1,000+ bills/month)</h3>
+                    <p>Upgrade to database version or implement monthly archiving. Contact us for enterprise solutions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Capacity simulation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate current data usage (in a real app, this would calculate actual storage)
+            const totalCapacity = 5000; // Maximum bills
+            const currentBills = 750;   // Current number of bills
+            
+            const usagePercent = (currentBills / totalCapacity) * 100;
+            const availableBills = totalCapacity - currentBills;
+            
+            // Update capacity meter
+            document.getElementById('capacityFill').style.width = `${usagePercent}%`;
+            document.getElementById('currentUsage').textContent = `${Math.round(usagePercent)}%`;
+            document.getElementById('availableSpace').textContent = `~${availableBills} bills`;
+            
+            // Update status message
+            const statusElement = document.getElementById('capacityStatus');
+            if (usagePercent < 50) {
+                statusElement.style.color = '#2ecc71';
+                statusElement.textContent = 'Healthy - Plenty of space available';
+            } else if (usagePercent < 80) {
+                statusElement.style.color = '#f39c12';
+                statusElement.textContent = 'Warning - Consider archiving old data';
+            } else {
+                statusElement.style.color = '#e74c3c';
+                statusElement.textContent = 'Critical - Backup and archive immediately';
+            }
+            
+            // Button interactions
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const buttonText = this.textContent;
+                    if (buttonText.includes('Save') || buttonText.includes('Load')) {
+                        alert(`Action "${buttonText}" would be performed in a real application.`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

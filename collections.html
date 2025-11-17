@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALA MURUGAN TRADERS | Collections</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-cash-register"></i>
+                <h1>BALA MURUGAN TRADERS</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="customers.html"><i class="fas fa-users"></i> Customers</a></li>
+                <li><a href="bills.html"><i class="fas fa-file-invoice-dollar"></i> Bill Management</a></li>
+                <li class="active"><a href="collections.html"><i class="fas fa-hand-holding-usd"></i> Collections</a></li>
+                <li><a href="sales.html"><i class="fas fa-shopping-cart"></i> Sales</a></li>
+                <li><a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <h2>Collection Management</h2>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=3498db&color=fff" alt="User">
+                    <span>Admin</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>Collection Management</h3>
+                    <button class="btn btn-primary" onclick="showAddCollectionForm()">Add Collection</button>
+                </div>
+                <div class="card-body">
+                    <div class="tabs">
+                        <div class="tab active" onclick="switchCollectionTab('all')">All Collections</div>
+                        <div class="tab" onclick="switchCollectionTab('add')">Add Collection</div>
+                        <div class="tab" onclick="switchCollectionTab('today')">Today's Collections</div>
+                    </div>
+                    
+                    <div id="collection-list">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Bill No</th>
+                                    <th>Amount</th>
+                                    <th>Collected By</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="collectionsTable">
+                                <tr><td colspan="6" style="text-align: center;">No collections found</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="add-collection-form" style="display: none;">
+                        <form id="collectionForm">
+                            <div class="form-group">
+                                <label for="collectionCustomer">Customer *</label>
+                                <select id="collectionCustomer" class="form-control" required onchange="loadCustomerBills()">
+                                    <option value="">Select Customer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="collectionBill">Bill No *</label>
+                                <select id="collectionBill" class="form-control" required>
+                                    <option value="">Select Bill</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="collectionAmount">Amount *</label>
+                                <input type="number" id="collectionAmount" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="collectedBy">Collected By *</label>
+                                <input type="text" id="collectedBy" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="collectionDate">Date *</label>
+                                <input type="date" id="collectionDate" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">Add Collection</button>
+                            <button type="button" class="btn btn-danger" onclick="switchCollectionTab('all')">Cancel</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
